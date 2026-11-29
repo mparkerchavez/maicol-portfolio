@@ -52,6 +52,8 @@ export type RoundFiveProps = {
     hideBar?: boolean;
     /** Lead photo shape at desktop widths when `lead` is "top". Defaults to "lg:aspect-[21/9]". */
     leadAspect?: string;
+    /** Put the nav links and Get in touch in a Menu panel on small screens. */
+    mobileMenu?: boolean;
 };
 
 type Project = (typeof building.projects)[number];
@@ -241,6 +243,7 @@ export const RoundFive = ({
     scrollTone,
     hideBar,
     leadAspect = "lg:aspect-[21/9]",
+    mobileMenu,
 }: RoundFiveProps) => {
     const lede = unifiedType ? cx(size.lede, "text-pretty") : size.intro;
     const spans =
@@ -293,7 +296,7 @@ export const RoundFive = ({
         <div id="top" className={cx("ex r4 r5 min-h-svh", `ex-${n}`, fonts, boldBody && "r5-bold")}>
             {!hideBar && <ExploreBar n={n} />}
             <div className="r4-stack flex flex-col">
-                <R5Header display={display} home="" scrollTone={scrollTone} strongNav={scrollTone} />
+                <R5Header display={display} home="" scrollTone={scrollTone} strongNav={scrollTone} mobileMenu={mobileMenu} />
 
                 <main className="r4-stack flex flex-col">
                     <section

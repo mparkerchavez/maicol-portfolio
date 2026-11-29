@@ -991,3 +991,9 @@
     background: color-mix(in srgb, var(--ex-ink) 5%, transparent);
     border-radius: 8px;
 }
+
+/* Direction 31: text selection in the neon accent */
+.ex-31 ::selection {
+    background-color: var(--r4-hero-btn, #c9ff1f);
+    color: var(--r4-hero-btn-fg, #160b07);
+}

@@ -1,5 +1,6 @@
 import { Button } from "@/components/base/buttons/button";
 import { R5HeaderTone } from "@/components/explore/r5-header-tone";
+import { R5MobileMenu } from "@/components/explore/r5-mobile-menu";
 import { mail } from "@/components/explore/round2";
 import { contact } from "@/content/site";
 import { cx } from "@/utils/cx";
@@ -24,8 +25,21 @@ export const r5Pad = "px-6 py-14 md:px-14 md:py-20 xl:px-20 xl:py-24";
  * Sticky nav: square top corners, rounded bottom corners, a line underneath. `home` prefixes the section links.
  * `scrollTone` switches the nav to the hero colors between the hero and the footer.
  * `strongNav` sets the Work and About links semibold, so they hold up in white on the accent color.
+ * `mobileMenu` moves the links and the Get in touch button into a Menu panel below 768px, where they do not fit.
  */
-export const R5Header = ({ display, home, scrollTone, strongNav }: { display: string; home: string; scrollTone?: boolean; strongNav?: boolean }) => (
+export const R5Header = ({
+    display,
+    home,
+    scrollTone,
+    strongNav,
+    mobileMenu,
+}: {
+    display: string;
+    home: string;
+    scrollTone?: boolean;
+    strongNav?: boolean;
+    mobileMenu?: boolean;
+}) => (
     <div className="r5-headwrap sticky top-0 z-30">
         {scrollTone && <R5HeaderTone />}
         <header className="r4-card r5-head">
@@ -51,9 +65,10 @@ export const R5Header = ({ display, home, scrollTone, strongNav }: { display: st
                             </a>
                         ))}
                     </nav>
-                    <Button href={mail} size="md" className="r3-btn font-display">
+                    <Button href={mail} size="md" className={cx("r3-btn font-display", mobileMenu && "max-md:hidden")}>
                         Get in touch
                     </Button>
+                    {mobileMenu && <R5MobileMenu home={home} display={display} mail={mail} />}
                 </div>
             </div>
         </header>
