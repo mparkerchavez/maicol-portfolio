@@ -10,8 +10,21 @@ import { cx } from "@/utils/cx";
  * so dots stay the same size on screen whether the image is a full-width lead or a small card.
  */
 export type NewspaperSettings = {
-    /** Dot pitch in CSS pixels. Larger means fewer, bigger dots. */
+    /** Dot pitch in CSS pixels on large images (1000px wide and up). Larger means fewer, bigger dots. */
     cellPx: number;
+    /** Dot pitch on small images (480px wide and below). Blends toward cellPx in between. */
+    smallCellPx: number;
+    /** Sample a pre-shrunk copy of the image, so the art's own print texture averages out instead of clashing with the dots. */
+    mipmaps: boolean;
+    /** Print only the black screen. Drops the C, M, and Y screens and the woven pattern their angles make. */
+    kOnly: boolean;
+    /**
+     * Detail mix on large images, 0 to 1. Multiplies a grayscale copy of the image over the halftone,
+     * so fine lines survive where there are too few dots to draw them. 0 is pure halftone.
+     */
+    detail: number;
+    /** Detail mix on small images (480px wide and below). Blends toward `detail` in between. */
+    smallDetail: number;
     /** Contrast before the image is screened, 0 to 2. */
     contrast: number;
     /** Dot edge softness, 0 to 1. */
@@ -48,12 +61,17 @@ export type NewspaperSettings = {
  * for C, M, and Y so hue differences survive as tone differences.
  */
 export const newspaperDefaults: NewspaperSettings = {
-    cellPx: 2,
-    contrast: 1,
+    cellPx: 1.75,
+    smallCellPx: 2,
+    mipmaps: true,
+    kOnly: true,
+    detail: 0.4,
+    smallDetail: 0.4,
+    contrast: 1.4,
     softness: 1,
     gridNoise: 0.1,
     grainOverlay: 0.1,
-    grainMixer: 0,
+    grainMixer: 0.1,
     grainSize: 0,
     type: "sharp",
     colorBack: "#f2f1e8",
@@ -64,7 +82,7 @@ export const newspaperDefaults: NewspaperSettings = {
     gainC: -0.4,
     gainM: -0.2,
     gainY: -0.2,
-    gainK: -0.3,
+    gainK: -0.4,
     floodC: 0,
     floodM: 0,
     floodY: 0,
@@ -97,6 +115,15 @@ const sizeForPitch = (boxW: number, boxH: number, imageAspect: number, cellPx: n
     const cells = Math.min(400, Math.max(7, drawnHeight / Math.max(cellPx, 0.5)));
     return Math.pow((400 - cells) / 393, 1 / 0.7);
 };
+
+/** A value for a box width: `small` at 480px and below, `large` at 1000px and up, linear in between. */
+const bySize = (boxW: number, small: number, large: number) => {
+    const t = Math.min(1, Math.max(0, (boxW - 480) / (1000 - 480)));
+    return small + (large - small) * t;
+};
+
+/** A fully transparent version of a hex color, which turns that ink's screen off. */
+const clear = (hex: string) => `${hex.slice(0, 7)}00`;
 
 const fill = { position: "absolute", inset: 0, width: "100%", height: "100%" } as const;
 
@@ -132,11 +159,28 @@ export const Halftone = ({ src, alt, tone, className }: { src: string; alt: stri
     };
 
     let shader: React.ReactNode = null;
+    let detailMix = 0;
     if (tone.preset === "newspaper") {
         // Wait for the first measurement so the dots never flash at the wrong size.
         if (box) {
-            const { cellPx, ...rest } = { ...newspaperDefaults, ...tone.settings };
-            shader = <HalftoneCmyk image={url} fit="cover" speed={0} size={sizeForPitch(box.w, box.h, aspect, cellPx)} {...rest} style={fill} />;
+            const { cellPx, smallCellPx, mipmaps, kOnly, detail, smallDetail, ...rest } = { ...newspaperDefaults, ...tone.settings };
+            detailMix = bySize(box.w, smallDetail, detail);
+            const inks = kOnly ? { colorC: clear(rest.colorC), colorM: clear(rest.colorM), colorY: clear(rest.colorY) } : {};
+            shader = (
+                <HalftoneCmyk
+                    // Mipmaps are set when the shader mounts, so remount when the setting changes.
+                    key={mipmaps ? "mip" : "flat"}
+                    image={url}
+                    fit="cover"
+                    speed={0}
+                    // HalftoneCmyk passes `mipmaps` through to ShaderMount at runtime, but its types leave it out.
+                    {...({ mipmaps: mipmaps ? ["u_image"] : [] } as object)}
+                    size={sizeForPitch(box.w, box.h, aspect, bySize(box.w, smallCellPx, cellPx))}
+                    {...rest}
+                    {...inks}
+                    style={fill}
+                />
+            );
         }
     } else {
         shader = (
@@ -166,6 +210,16 @@ export const Halftone = ({ src, alt, tone, className }: { src: string; alt: stri
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img ref={imgRef} src={url} alt="" aria-hidden="true" onLoad={onLoad} className="absolute inset-0 size-full object-cover grayscale" />
             {shader}
+            {shader && detailMix > 0 && (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                    src={url}
+                    alt=""
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 size-full object-cover mix-blend-multiply grayscale"
+                    style={{ opacity: detailMix }}
+                />
+            )}
         </div>
     );
 };
