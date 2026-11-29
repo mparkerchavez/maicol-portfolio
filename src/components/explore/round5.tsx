@@ -6,7 +6,7 @@ import { Halftone, type HalftoneTone } from "@/components/explore/halftone";
 import { R5Footer, R5Header } from "@/components/explore/r5-chrome";
 import { mail, projects } from "@/components/explore/round2";
 import { ExploreBar } from "@/components/explore/shared";
-import { type CaseSummary, about, building, featuredCase, hero, moreCases } from "@/content/site";
+import { type CaseSummary, about, building, contact, experience, featuredCase, hero, moreCases } from "@/content/site";
 import { cx } from "@/utils/cx";
 
 /**
@@ -381,6 +381,41 @@ export const RoundFive = ({
                                 />
                             ))}
                             {!casesFirst && caseCards}
+                        </div>
+                    </section>
+
+                    <section id="experience" className={cx("r4-card scroll-mt-20", pad)}>
+                        <h2 className={cx("max-w-[20ch] font-display text-balance", display, size.large)}>{experience.heading}</h2>
+                        <p className={cx("r3-muted mt-6", lede, unifiedType && "max-w-[38rem]")}>{experience.intro}</p>
+                        <ol className="r5-rule mt-12 border-t md:mt-16">
+                            {experience.items.map((role) => (
+                                <li
+                                    key={`${role.company}-${role.years}`}
+                                    className="r5-rule grid grid-cols-1 gap-x-8 gap-y-1 border-b py-7 md:grid-cols-[9.5rem_16rem_minmax(0,1fr)] md:items-baseline md:py-8 lg:grid-cols-[10rem_18rem_minmax(0,1fr)] lg:gap-x-12"
+                                >
+                                    <span className={cx("r3-muted tabular-nums", size.body)}>{role.years}</span>
+                                    <h3 className={cx("font-display", display, size.title)}>{role.company}</h3>
+                                    <div className="min-w-0">
+                                        <p className="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
+                                            <span className="font-display text-lg leading-7 font-bold tracking-[-0.01em] md:text-xl md:leading-8">{role.role}</span>
+                                            {role.previous && <span className="r3-muted text-base leading-7">({role.previous})</span>}
+                                        </p>
+                                        <p className={cx("r3-muted mt-1.5 max-w-[38rem]", size.body)}>{role.scope}</p>
+                                    </div>
+                                </li>
+                            ))}
+                        </ol>
+                        <div className="mt-10 md:mt-12">
+                            <Button
+                                href={contact.resume}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                size="lg"
+                                className="r3-btn font-display"
+                                iconTrailing={<LinkExternal01 data-icon aria-hidden="true" />}
+                            >
+                                Download full resume
+                            </Button>
                         </div>
                     </section>
 

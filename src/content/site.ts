@@ -143,6 +143,53 @@ export const building = {
     ],
 };
 
+export type ExperienceItem = {
+    years: string;
+    company: string;
+    role: string;
+    previous?: string;
+    scope: string;
+};
+
+export const experience = {
+    heading: "Experience",
+    intro: "Enterprise AI product leadership, product management, and independent discovery.",
+    items: [
+        {
+            years: "2020 - 2026",
+            company: "Capital Group",
+            role: "Venture Architect Lead",
+            previous: "Consultant, 2020 - 2022",
+            scope: "Enterprise AI discovery, validation, and enablement.",
+        },
+        {
+            years: "2021 - 2022",
+            company: "Assured Certificates",
+            role: "Product Manager",
+            previous: "Product Designer, 2015 - 2016",
+            scope: "Roadmap and workflows for a B2B insurance certificate platform.",
+        },
+        {
+            years: "2019 - 2021",
+            company: "Foster Love",
+            role: "Product Manager",
+            scope: "Product strategy and delivery for Ella, a foster youth platform.",
+        },
+        {
+            years: "2018 - 2026",
+            company: "Super by Design",
+            role: "Product Strategist",
+            scope: "Discovery and validation sprints for startups, non-profits, and enterprises.",
+        },
+        {
+            years: "2016 - 2017",
+            company: "Riot Games",
+            role: "Product Designer",
+            scope: "Internal tools and early Design Sprints for League of Legends.",
+        },
+    ] satisfies ExperienceItem[],
+};
+
 export const about = {
     photo: { src: "/images/maicol-workshop.jpg", alt: "Maicol leading a workshop in a room full of people from different teams" },
     paragraphs: [

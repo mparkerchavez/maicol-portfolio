@@ -992,6 +992,10 @@
     border-radius: 8px;
 }
 
+.r5-rule {
+    border-color: color-mix(in srgb, currentColor 14%, transparent);
+}
+
 /* Direction 31: text selection in the neon accent */
 .ex-31 ::selection {
     background-color: var(--r4-hero-btn, #c9ff1f);
