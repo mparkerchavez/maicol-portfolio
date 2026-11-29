@@ -102,7 +102,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
                                 href="/#work"
                                 color="secondary"
                                 size="md"
-                                className="font-display"
+                                className="r5-btn font-display"
                                 iconLeading={<ArrowLeft data-icon aria-hidden="true" />}
                             >
                                 All work

@@ -213,7 +213,7 @@ const BuildCard = ({
                     rel="noopener noreferrer"
                     size="lg"
                     color={i === 0 ? "primary" : "secondary"}
-                    className={cx("font-display", i === 0 && "r3-btn")}
+                    className={cx("r5-btn font-display", i === 0 && "r3-btn")}
                     iconTrailing={<LinkExternal01 data-icon aria-hidden="true" />}
                 >
                     {link.label}
@@ -317,7 +317,7 @@ export const RoundFive = ({
                                 <Button href="#work" size="lg" className="r3-btn font-display">
                                     See the work
                                 </Button>
-                                <Button href={mail} size="lg" color="secondary" className="font-display">
+                                <Button href={mail} size="lg" color="secondary" className="r5-btn font-display">
                                     Get in touch
                                 </Button>
                             </div>

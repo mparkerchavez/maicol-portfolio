@@ -52,7 +52,7 @@ export const R5MobileMenu = ({ home, display, mail }: { home: string; display: s
                 aria-expanded={open}
                 aria-controls={panelId}
                 onClick={() => setOpen((o) => !o)}
-                className="r3-btn rounded-md px-3.5 py-2.5 font-display text-sm font-semibold outline-focus-ring transition duration-100 ease-linear focus-visible:outline-2 focus-visible:outline-offset-2"
+                className="r3-btn rounded-md px-3.5 shadow-xs py-2.5 font-display text-sm font-semibold outline-focus-ring transition duration-100 ease-linear focus-visible:outline-2 focus-visible:outline-offset-2"
             >
                 {open ? "Close" : "Menu"}
             </button>
