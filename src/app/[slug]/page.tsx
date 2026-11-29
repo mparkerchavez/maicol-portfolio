@@ -108,7 +108,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
                                 All work
                             </Button>
                         </div>
-                        <h1 className="mt-10 max-w-[80%] font-display text-[clamp(2.5rem,6.2vw,7rem)] leading-[0.92] font-black tracking-[-0.025em] text-balance uppercase max-lg:max-w-none">
+                        <h1 className="mt-10 max-w-[80%] font-display text-[clamp(2.5rem,min(6.2vw,9svh),7rem)] leading-[0.92] font-black tracking-[-0.025em] text-balance uppercase max-lg:max-w-none">
                             {study.title}
                         </h1>
                         <p className={cx("r4-hero-copy mt-auto pt-16 text-pretty lg:ml-auto lg:w-[52%]", r5Size.lede)}>{study.intro}</p>

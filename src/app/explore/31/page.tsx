@@ -27,7 +27,7 @@ export default function Direction() {
             hideBar
             leadAspect="lg:aspect-[21/10]"
             mobileMenu
-            heroCaps="max-w-[80%] max-lg:max-w-none font-black tracking-[-0.025em] leading-[0.88] text-[clamp(2.75rem,8.2vw,9rem)]"
+            heroCaps="max-w-[80%] max-lg:max-w-none font-black tracking-[-0.025em] leading-[0.88] text-[clamp(2.75rem,min(8.2vw,11svh),9rem)]"
             tone={{ preset: "newspaper" }}
             capsClose
             casePath="/explore/31"
