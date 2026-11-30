@@ -81,7 +81,7 @@ export const moreCases: CaseSummary[] = [
             },
             {
                 label: "Outcome",
-                text: "C-suite and senior leaders gained a shared view of generative AI, and business units used the reports to inform roadmaps. Follow-up advisory work drove custom AI orchestration for Investment Technology Group and a dedicated Copilot Studio engineering team in Information Technology Group.",
+                text: "C-suite and senior leaders gained a shared view of generative AI, and business units used the reports to inform roadmaps. Follow-up advisory work drove custom AI orchestration for Investment Technology Group. It also surfaced the Copilot Studio scaling challenges that led Information Technology Group leadership to fund a dedicated engineering team.",
             },
         ],
     },

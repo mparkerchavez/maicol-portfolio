@@ -156,7 +156,7 @@ export const caseStudies: CaseStudy[] = [
         slug: "strategy-horizon",
         eyebrow: "Tech Trends · Capital Group",
         title: "An enterprise point of view on generative AI",
-        intro: "Enterprise AI research only matters when it guides real business and technology decisions. At Capital Group, I was the main AI contributor for the 2024 and 2025 Tech Trends reports across every business unit. We wrote for business leaders first, alongside their partner technology teams. That research also led to follow-up advisory work on AI orchestration and Copilot Studio platform investments.",
+        intro: "Enterprise AI research only matters when it guides real business and technology decisions. At Capital Group, I was the main AI contributor for the 2024 and 2025 Tech Trends reports across every business unit. We wrote for business leaders first, alongside their partner technology teams. That research also led to follow-up advisory work on AI orchestration and Copilot Studio platform decisions.",
         summary: summaryFor("strategy-horizon"),
         role: {
             official: "Lead Venture Architect, AI and Emerging Technology",
@@ -197,7 +197,7 @@ export const caseStudies: CaseStudy[] = [
             },
             {
                 value: "2 platform calls",
-                label: "Shaped Investment Technology Group orchestration and a dedicated Copilot Studio engineering team",
+                label: "Informed Investment Technology Group orchestration and the Copilot Studio rollout strategy",
             },
         ],
         sections: [
@@ -272,7 +272,7 @@ export const caseStudies: CaseStudy[] = [
                     },
                     {
                         type: "p",
-                        text: "Producing that research and testing Copilot Studio firsthand also led to follow-up advisory engagements across technology groups. Those engagements shaped concrete platform investments in AI orchestration and Copilot Studio, alongside an earlier business-unit briefing.",
+                        text: "Producing that research and testing Copilot Studio firsthand also led to follow-up advisory engagements across technology groups. Those engagements informed platform decisions on AI orchestration and Copilot Studio, alongside an earlier business-unit briefing.",
                     },
                 ],
             },
@@ -286,7 +286,7 @@ export const caseStudies: CaseStudy[] = [
                         text: [
                             "To prepare Copilot Studio for enterprise scale, I partnered with a solutions engineer to represent technical architecture requirements. We worked alongside Architecture leaders, Technology Services Operations (within Information Technology Group), the Copilot Studio team, and Information Security.",
                             "We mapped behaviors and risk guardrails across three existing environment stages. Stage one was an isolated exploration sandbox. Stage two remained isolated with read access to copied team-specific data. Stage three was pre-production with read access to real data. The model accounted for non-deterministic workflows and strict boundaries across non-production, masked, and production datasets.",
-                            "Speaking across those teams surfaced a decisive insight. Navigating data access and environment stages was still too technical for business users to build safely on their own. Defining exact environment behaviors and required skill levels changed the rollout strategy. Technology Services Operations funded a dedicated Copilot Studio engineering team to deliver business use cases rather than opening direct self-service.",
+                            "Speaking across those teams surfaced a decisive insight. Navigating data access and environment stages was still too technical for business users to build safely on their own. I raised those scaling challenges with technology leadership, and the rollout strategy changed. Technology Services Operations leadership chose to fund a dedicated Copilot Studio engineering team to deliver business use cases rather than opening direct self-service.",
                         ],
                     },
                     {
