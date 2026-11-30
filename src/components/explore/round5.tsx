@@ -336,6 +336,8 @@ export const RoundFive = ({
                                 {casesFirst ? (
                                     <>
                                         Three AI initiatives from Capital Group, and{" "}
+                                        {/* Keeps the link on its own line from sm up, so "two" doesn't strand on line one. */}
+                                        <br className="hidden sm:inline" />
                                         <a
                                             href="#building"
                                             className="rounded-xs text-current underline decoration-1 underline-offset-[0.18em] outline-focus-ring transition-[text-decoration-thickness] hover:decoration-2 focus-visible:outline-2 focus-visible:outline-offset-2 motion-reduce:transition-none"

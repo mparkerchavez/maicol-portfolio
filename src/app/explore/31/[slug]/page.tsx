@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { DM_Sans, Libre_Franklin } from "next/font/google";
 import { notFound } from "next/navigation";
 import { Button } from "@/components/base/buttons/button";
+import { GrainBackdrop } from "@/components/explore/grain-backdrop";
 import { Halftone } from "@/components/explore/halftone";
 import { R5Footer, R5Header, r5Pad, r5Proof, r5Size } from "@/components/explore/r5-chrome";
 import { Figure } from "@/components/explore/round5";
@@ -96,7 +97,8 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
                 <R5Header display={display} home={HOME} scrollTone strongNav mobileMenu />
 
                 <main className="r4-stack flex flex-col">
-                    <section className={cx("r4-card r4-hero flex min-h-[calc(90svh-4.75rem)] flex-col", r5Pad, "md:py-16 xl:py-20")}>
+                    <section className={cx("r4-card r4-hero relative isolate flex min-h-[calc(90svh-4.75rem)] flex-col overflow-hidden", r5Pad, "md:py-16 xl:py-20")}>
+                        <GrainBackdrop />
                         <div>
                             <Button
                                 href={`${HOME}#work`}
