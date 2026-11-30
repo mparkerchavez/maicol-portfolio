@@ -38,7 +38,7 @@ Hired full-time after three consulting engagements (2020-2022).
 - Validated a GenAI meeting prep tool in 3-4 weeks with sales associates and regional managers. Found associates wanted an editable agenda, not a chat, and cut a privacy-risky enrichment feature. The readout made it the first of four AI initiatives funded past experimentation. The tool scaled from a 12-person pilot to 300+ associates within a year and cut weekly prep from 2-3 hours to about 1.
 - Led a 40+ person AI discovery effort across Marketing, Sales, and Client Experience. Shared readiness scoring exposed data readiness as the main blocker. Each team left with one prioritized use case, and one moved to vendor implementation.
 - Main AI contributor to the 2024 and 2025 Tech Trends reports: authored 1-2 trends a year and edited 4-6 more. Each report reached 1,300+ unique visitors within 3 months, including the CEO and C-suite. The research led to follow-up work evaluating AI orchestration platforms for an investment technology team.
-- Built a two-agent Copilot Studio prototype that synthesized 250+ research documents, then used it to surface the challenges of scaling the platform enterprise-wide for technology leadership.
+- Built a two-agent Copilot Studio prototype that made Tech Trends research across 250+ documents faster. Building it the way any business user would surfaced the pain points of scaling the platform enterprise-wide, which I raised with technology leadership.
 - Ran 20+ innovation sprints across investment, client, and technology teams. All but two of the projects behind them went on to be built by the business units' own teams. One was an executive dashboard for the incoming CEO's operational decisions, taken from idea to working product in under 6 months.
 
 ### Super by Design | Los Angeles, CA
@@ -58,8 +58,7 @@ Independent product practice: two embedded PM engagements plus discovery work fo
 **Client engagements**
 
 - **Capital Group (2020-2022):** Ran three innovation sprint engagements, including the company's first fully remote Design Sprint. One unlocked funding a full quarter ahead of plan. Another produced a resource planning tool adopted across business units, shipped in Excel to meet finance users in their existing workflow.
-- **Super Evil Megacorp and Playfull:** Ran research sprints on player engagement: new reward mechanics for retention at Super Evil Megacorp, onboarding at Playfull. Both teams chose to fix root player pain points before adding new features.
-- **VizRef:** Led discovery and product design for a 0-to-1 iPad reference app for professional artists. Launched on the App Store in 2019.
+- **Super Evil Megacorp:** Ran research sprints on player engagement and new reward mechanics for retention. The team chose to fix root player pain points before adding new features.
 - **Empower LA (City of Los Angeles):** Ran community listening sessions and alignment workshops to define priorities for a new site serving 99 neighborhood councils. Delivered prototypes and a design system.
 
 ### Riot Games | Los Angeles, CA
