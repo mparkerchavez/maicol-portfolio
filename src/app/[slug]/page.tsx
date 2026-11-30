@@ -6,7 +6,9 @@ import { Button } from "@/components/base/buttons/button";
 import { Halftone } from "@/components/explore/halftone";
 import { R5Footer, R5Header, r5Pad, r5Proof, r5Size } from "@/components/explore/r5-chrome";
 import { Figure } from "@/components/explore/round5";
+import { JsonLd } from "@/components/seo/json-ld";
 import { type Block, caseStudies, getCaseStudy } from "@/content/case-studies";
+import { caseStudyJsonLd } from "@/content/seo";
 import { cx } from "@/utils/cx";
 
 const displayFont = Libre_Franklin({ subsets: ["latin"], variable: "--font-ex31d", display: "swap" });
@@ -28,7 +30,14 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     const { slug } = await params;
     const study = getCaseStudy(slug);
     if (!study) return {};
-    return { title: `${study.summary.title} | Maicol Parker-Chavez`, description: study.summary.lead };
+    const title = `${study.summary.title} | Maicol Parker-Chavez`;
+    return {
+        title,
+        description: study.summary.lead,
+        alternates: { canonical: `/${slug}`, types: { "text/markdown": `/${slug}.md` } },
+        openGraph: { title, description: study.summary.lead, url: `/${slug}`, type: "article", siteName: "Maicol Parker-Chavez" },
+        twitter: { card: "summary_large_image", title, description: study.summary.lead },
+    };
 }
 
 /** "01 · The challenge" becomes "The challenge". */
@@ -93,6 +102,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
     return (
         <div id="top" className={cx("ex r4 r5 ex-31 min-h-svh", displayFont.variable, bodyFont.variable)}>
             <div className="r4-stack flex flex-col">
+                <JsonLd data={caseStudyJsonLd(slug)!} />
                 <R5Header display={display} home={HOME} scrollTone strongNav mobileMenu />
 
                 <main className="r4-stack flex flex-col">
@@ -177,12 +187,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
                             <Figure text={next.summary.statSentence ?? next.summary.lead} value={next.summary.stat.value} />
                         </p>
                         <div className="mt-10">
-                            <Button
-                                href={`/${next.slug}`}
-                                size="lg"
-                                className="r3-btn font-display"
-                                iconTrailing={<ArrowRight data-icon aria-hidden="true" />}
-                            >
+                            <Button href={`/${next.slug}`} size="lg" className="r3-btn font-display" iconTrailing={<ArrowRight data-icon aria-hidden="true" />}>
                                 Read the case study
                             </Button>
                         </div>

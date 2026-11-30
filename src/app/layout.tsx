@@ -17,13 +17,19 @@ const uncut = localFont({
 export const metadata: Metadata = {
     metadataBase: new URL("https://maicolparkerchavez.com"),
     title: "Maicol Parker-Chavez | Product Manager, AI Products",
-    description:
-        "Product manager for AI products. I turn AI ambiguity into products people adopt and leaders believe in.",
+    description: "Product manager for AI products. I turn AI ambiguity into products people adopt and leaders believe in.",
     openGraph: {
         title: "Maicol Parker-Chavez | Product Manager, AI Products",
         description: "I turn AI ambiguity into products people adopt and leaders believe in.",
         url: "https://maicolparkerchavez.com",
         type: "website",
+        siteName: "Maicol Parker-Chavez",
+        locale: "en_US",
+    },
+    twitter: {
+        card: "summary_large_image",
+        title: "Maicol Parker-Chavez | Product Manager, AI Products",
+        description: "I turn AI ambiguity into products people adopt and leaders believe in.",
     },
 };
 
@@ -40,9 +46,7 @@ export default function RootLayout({
     return (
         <html lang="en" className={cx(uncut.variable, "light-mode")}>
             <body className="bg-primary antialiased">
-                <RouteProvider>
-                    {children}
-                </RouteProvider>
+                <RouteProvider>{children}</RouteProvider>
             </body>
         </html>
     );
