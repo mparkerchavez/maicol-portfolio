@@ -9,7 +9,7 @@ export const hero = {
     badge: "Product Manager, AI Products · Open to full-time roles",
     headline: "AI products people actually adopt.",
     supporting:
-        "I am a product builder focused on enterprise AI. Over six years with Capital Group, including nearly four as Lead Venture Architect, I proved what users needed before engineering committed. Now I pair that enterprise track record with building my own AI products end to end.",
+        "I am a product builder focused on enterprise AI. Across six years with Capital Group, first as a consultant and then nearly four as Lead Venture Architect, I proved what users needed before engineering committed. Now I pair that enterprise track record with building my own AI products end to end.",
     stats: [
         { value: "300+ users", label: "Active sales associates adopted an AI meeting prep tool I validated" },
         { value: "2 to 3 hrs → 1 hr", label: "Weekly prep cut to roughly 1 hour across 6 to 8 client meetings" },
@@ -156,17 +156,15 @@ export const experience = {
     intro: "Enterprise AI product leadership, product management, and independent discovery.",
     items: [
         {
-            years: "2020 - 2026",
+            years: "2022 - 2026",
             company: "Capital Group",
-            role: "Venture Architect Lead",
-            previous: "Consultant, 2020 - 2022",
-            scope: "Enterprise AI discovery, validation, and enablement.",
+            role: "Lead Venture Architect",
+            scope: "Hired full-time after three consulting engagements. Enterprise AI discovery, validation, and enablement.",
         },
         {
             years: "2021 - 2022",
             company: "Assured Certificates",
             role: "Product Manager",
-            previous: "Product Designer, 2015 - 2016",
             scope: "Roadmap and workflows for a B2B insurance certificate platform.",
         },
         {
@@ -176,18 +174,18 @@ export const experience = {
             scope: "Product strategy and delivery for Ella, a foster youth platform.",
         },
         {
-            years: "2018 - 2026",
+            years: "2018 - 2022",
             company: "Super by Design",
             role: "Product Strategist",
-            scope: "Discovery and validation sprints for startups, non-profits, and enterprises.",
+            scope: "Discovery and validation sprints for Capital Group, startups, non-profits, and government.",
         },
         {
             years: "2016 - 2017",
             company: "Riot Games",
-            role: "Product Designer",
+            role: "UX Designer",
             scope: "Internal tools and early Design Sprints for League of Legends.",
         },
-    ] satisfies ExperienceItem[],
+    ] as ExperienceItem[],
 };
 
 export const about = {
