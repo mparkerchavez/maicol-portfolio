@@ -45,7 +45,7 @@ export const AgentsView = ({ home, fonts }: { home: string; fonts: string }) => 
                                 Back to the site
                             </Button>
                         </div>
-                        <h1 className="mt-10 max-w-[80%] font-display text-[clamp(2.5rem,min(6.2vw,9svh),7rem)] leading-[0.92] max-lg:leading-[1.0] font-black tracking-[-0.025em] text-balance uppercase max-lg:max-w-none">
+                        <h1 className="mt-10 max-w-[80%] font-display text-[clamp(2.5rem,min(6.2vw,9svh),7rem)] leading-[0.92] max-lg:leading-[1.06] font-black tracking-[-0.025em] text-balance uppercase max-lg:max-w-none">
                             What an AI agent sees
                         </h1>
                         <div className="mt-auto flex flex-col gap-8 pt-16 lg:ml-auto lg:w-[52%]">
