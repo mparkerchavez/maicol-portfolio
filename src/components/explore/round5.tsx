@@ -3,6 +3,7 @@ import { ArrowRight, LinkExternal01 } from "@untitledui/icons";
 import Image from "next/image";
 import { Button } from "@/components/base/buttons/button";
 import { Halftone, type HalftoneTone } from "@/components/explore/halftone";
+import { GrainBackdrop } from "@/components/explore/grain-backdrop";
 import { R5Footer, R5Header } from "@/components/explore/r5-chrome";
 import { mail, projects } from "@/components/explore/round2";
 import { ExploreBar } from "@/components/explore/shared";
@@ -48,6 +49,8 @@ export type RoundFiveProps = {
     heroVh?: number;
     /** Turn the nav to the hero colors once the hero scrolls away, and back at the footer. */
     scrollTone?: boolean;
+    /** Lay a subtle moving grain texture over the hero and footer color. */
+    grain?: boolean;
     /** Hide the "Direction n of 31" bar above the nav. */
     hideBar?: boolean;
     /** Lead photo shape at desktop widths when `lead` is "top". Defaults to "lg:aspect-[21/9]". */
@@ -241,6 +244,7 @@ export const RoundFive = ({
     unifiedType,
     heroVh = 100,
     scrollTone,
+    grain,
     hideBar,
     leadAspect = "lg:aspect-[21/9]",
     mobileMenu,
@@ -300,9 +304,10 @@ export const RoundFive = ({
 
                 <main className="r4-stack flex flex-col">
                     <section
-                        className={cx("r4-card r4-hero flex flex-col", hideBar ? "min-h-[calc(var(--hero-vh)-4.75rem)]" : "min-h-[calc(var(--hero-vh)-7.25rem)]", pad, "md:py-16 xl:py-20")}
+                        className={cx("r4-card r4-hero flex flex-col", grain && "relative isolate overflow-hidden", hideBar ? "min-h-[calc(var(--hero-vh)-4.75rem)]" : "min-h-[calc(var(--hero-vh)-7.25rem)]", pad, "md:py-16 xl:py-20")}
                         style={{ "--hero-vh": `${heroVh}svh` } as CSSProperties}
                     >
+                        {grain && <GrainBackdrop />}
                         <h1
                             className={cx(
                                 "font-display text-balance",
@@ -471,7 +476,7 @@ export const RoundFive = ({
                     </section>
                 </main>
 
-                <R5Footer display={display} caps={capsClose} />
+                <R5Footer display={display} caps={capsClose} grain={grain} />
             </div>
         </div>
     );

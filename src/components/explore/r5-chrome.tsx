@@ -1,4 +1,5 @@
 import { Button } from "@/components/base/buttons/button";
+import { GrainBackdrop } from "@/components/explore/grain-backdrop";
 import { R5HeaderTone } from "@/components/explore/r5-header-tone";
 import { R5MobileMenu } from "@/components/explore/r5-mobile-menu";
 import { mail } from "@/components/explore/round2";
@@ -76,8 +77,9 @@ export const R5Header = ({
 );
 
 /** Full-height close: the heading sits directly on top of the three links. */
-export const R5Footer = ({ display, caps }: { display: string; caps?: boolean }) => (
-    <footer id="contact" className={cx("r4-card r4-close flex min-h-[calc(100svh-4.5rem)] flex-col justify-end", r5Pad, "md:py-14 xl:py-16")}>
+export const R5Footer = ({ display, caps, grain }: { display: string; caps?: boolean; grain?: boolean }) => (
+    <footer id="contact" className={cx("r4-card r4-close", grain && "relative isolate overflow-hidden", "flex min-h-[calc(100svh-4.5rem)] flex-col justify-end", r5Pad, "md:py-14 xl:py-16")}>
+        {grain && <GrainBackdrop />}
         <h2 className={cx("font-display", display, r5Size.medium)}>Get in touch</h2>
         <ul className={cx("mt-4 flex flex-col font-display text-[clamp(3.25rem,11.5vw,11rem)] leading-[1.04]", display, caps && "uppercase")}>
             {[

@@ -20,6 +20,7 @@ export default function HomePage() {
             unifiedType
             heroVh={90}
             scrollTone
+            grain
             hideBar
             leadAspect="lg:aspect-[21/10]"
             mobileMenu

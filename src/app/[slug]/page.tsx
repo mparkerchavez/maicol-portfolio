@@ -189,7 +189,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
                     </Split>
                 </main>
 
-                <R5Footer display={display} caps />
+                <R5Footer display={display} caps grain />
             </div>
         </div>
     );
