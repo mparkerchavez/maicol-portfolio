@@ -25,6 +25,7 @@ export default function Direction() {
             heroVh={90}
             scrollTone
             grain
+            agentFooter={{ viewHref: "/explore/31/agents" }}
             hideBar
             leadAspect="lg:aspect-[21/10]"
             mobileMenu

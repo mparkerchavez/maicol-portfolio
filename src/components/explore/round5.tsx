@@ -2,8 +2,8 @@ import type { CSSProperties } from "react";
 import { ArrowRight, LinkExternal01 } from "@untitledui/icons";
 import Image from "next/image";
 import { Button } from "@/components/base/buttons/button";
-import { Halftone, type HalftoneTone } from "@/components/explore/halftone";
 import { GrainBackdrop } from "@/components/explore/grain-backdrop";
+import { Halftone, type HalftoneTone } from "@/components/explore/halftone";
 import { R5Footer, R5Header } from "@/components/explore/r5-chrome";
 import { mail, projects } from "@/components/explore/round2";
 import { ExploreBar } from "@/components/explore/shared";
@@ -51,6 +51,8 @@ export type RoundFiveProps = {
     scrollTone?: boolean;
     /** Lay a subtle moving grain texture over the hero and footer color. */
     grain?: boolean;
+    /** Footer line for people using AI tools. `viewHref` links to the agent view page. */
+    agentFooter?: { viewHref?: string };
     /** Hide the "Direction n of 31" bar above the nav. */
     hideBar?: boolean;
     /** Lead photo shape at desktop widths when `lead` is "top". Defaults to "lg:aspect-[21/9]". */
@@ -245,6 +247,7 @@ export const RoundFive = ({
     heroVh = 100,
     scrollTone,
     grain,
+    agentFooter,
     hideBar,
     leadAspect = "lg:aspect-[21/9]",
     mobileMenu,
@@ -300,11 +303,17 @@ export const RoundFive = ({
         <div id="top" className={cx("ex r4 r5 min-h-svh", `ex-${n}`, fonts, boldBody && "r5-bold")}>
             {!hideBar && <ExploreBar n={n} />}
             <div className="r4-stack flex flex-col">
-                <R5Header display={display} home="" scrollTone={scrollTone} strongNav={scrollTone} mobileMenu={mobileMenu} />
+                <R5Header display={display} home="" scrollTone={scrollTone} strongNav={scrollTone} mobileMenu={mobileMenu} aiLink={!!agentFooter} />
 
                 <main className="r4-stack flex flex-col">
                     <section
-                        className={cx("r4-card r4-hero flex flex-col", grain && "relative isolate overflow-hidden", hideBar ? "min-h-[calc(var(--hero-vh)-4.75rem)]" : "min-h-[calc(var(--hero-vh)-7.25rem)]", pad, "md:py-16 xl:py-20")}
+                        className={cx(
+                            "r4-card r4-hero flex flex-col",
+                            grain && "relative isolate overflow-hidden",
+                            hideBar ? "min-h-[calc(var(--hero-vh)-4.75rem)]" : "min-h-[calc(var(--hero-vh)-7.25rem)]",
+                            pad,
+                            "md:py-16 xl:py-20",
+                        )}
                         style={{ "--hero-vh": `${heroVh}svh` } as CSSProperties}
                     >
                         {grain && <GrainBackdrop />}
@@ -404,7 +413,9 @@ export const RoundFive = ({
                                     <h3 className={cx("font-display", display, size.title)}>{role.company}</h3>
                                     <div className="min-w-0">
                                         <p className="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
-                                            <span className="font-display text-lg leading-7 font-bold tracking-[-0.01em] md:text-xl md:leading-8">{role.role}</span>
+                                            <span className="font-display text-lg leading-7 font-bold tracking-[-0.01em] md:text-xl md:leading-8">
+                                                {role.role}
+                                            </span>
                                             {role.previous && <span className="r3-muted text-base leading-7">({role.previous})</span>}
                                         </p>
                                         <p className={cx("r3-muted mt-1.5 max-w-[38rem]", size.body)}>{role.scope}</p>
@@ -478,7 +489,7 @@ export const RoundFive = ({
                     </section>
                 </main>
 
-                <R5Footer display={display} caps={capsClose} grain={grain} />
+                <R5Footer display={display} caps={capsClose} grain={grain} agent={agentFooter} />
             </div>
         </div>
     );

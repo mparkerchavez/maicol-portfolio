@@ -8,7 +8,7 @@ import { cx } from "@/utils/cx";
  * so they move into a panel that drops down under the sticky nav.
  * The panel carries the `r5-head` class, so it follows the nav's scroll tone.
  */
-export const R5MobileMenu = ({ home, display, mail }: { home: string; display: string; mail: string }) => {
+export const R5MobileMenu = ({ home, display, mail, aiHref }: { home: string; display: string; mail: string; aiHref?: string }) => {
     const [open, setOpen] = useState(false);
     const panelId = useId();
     const rootRef = useRef<HTMLDivElement>(null);
@@ -41,6 +41,7 @@ export const R5MobileMenu = ({ home, display, mail }: { home: string; display: s
     const links = [
         { label: "Work", href: `${home}#work` },
         { label: "About", href: `${home}#about` },
+        ...(aiHref ? [{ label: "Read with AI", href: aiHref }] : []),
         { label: "Get in touch", href: mail },
     ];
 
@@ -52,7 +53,7 @@ export const R5MobileMenu = ({ home, display, mail }: { home: string; display: s
                 aria-expanded={open}
                 aria-controls={panelId}
                 onClick={() => setOpen((o) => !o)}
-                className="r3-btn rounded-md px-3.5 shadow-xs py-2.5 font-display text-sm font-semibold outline-focus-ring transition duration-100 ease-linear focus-visible:outline-2 focus-visible:outline-offset-2"
+                className="r3-btn rounded-md px-3.5 py-2.5 font-display text-sm font-semibold shadow-xs outline-focus-ring transition duration-100 ease-linear focus-visible:outline-2 focus-visible:outline-offset-2"
             >
                 {open ? "Close" : "Menu"}
             </button>

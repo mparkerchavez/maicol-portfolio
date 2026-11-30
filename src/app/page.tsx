@@ -30,6 +30,7 @@ export default function HomePage() {
                 heroVh={90}
                 scrollTone
                 grain
+                agentFooter={{ viewHref: "/agents" }}
                 hideBar
                 leadAspect="lg:aspect-[21/10]"
                 mobileMenu

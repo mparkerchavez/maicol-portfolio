@@ -32,7 +32,18 @@ const blockMarkdown = (block: Block): string => {
     }
 };
 
-export const caseStudyMarkdown = (study: CaseStudy) =>
+/** Links back to the rest of the portfolio, so a single copied case study is never a dead end. */
+const moreFrom = (study: CaseStudy) => [
+    `## More from ${person.name}`,
+    [
+        `- Portfolio: ${siteUrl}`,
+        ...caseStudies.filter((c) => c.slug !== study.slug).map((c) => `- Case study: [${c.title}](${siteUrl}/${c.slug}.md)`),
+        `- Full portfolio as text, including the resume: ${siteUrl}/llms-full.txt`,
+    ].join("\n"),
+];
+
+/** `related: false` leaves out the closing links, for llms-full.txt where everything is already present. */
+export const caseStudyMarkdown = (study: CaseStudy, { related = true }: { related?: boolean } = {}) =>
     join2([
         `# ${study.title}`,
         `> ${study.summary.lead}`,
@@ -46,6 +57,7 @@ export const caseStudyMarkdown = (study: CaseStudy) =>
         `**Collaborators:** ${study.collaborators.join(", ")}`,
         `**Methods:** ${study.methods.join(", ")}`,
         ...study.sections.flatMap((s) => [`## ${plainLabel(s.label)}: ${s.title}`, ...s.blocks.map(blockMarkdown)]),
+        ...(related ? moreFrom(study) : []),
     ]);
 
 const contactLines = () =>
@@ -103,4 +115,4 @@ export const llmsTxt = () =>
     ]);
 
 /** /llms-full.txt: the whole site plus the resume in one file. */
-export const llmsFullTxt = () => [homeMarkdown(), ...caseStudies.map(caseStudyMarkdown), resumeMarkdown()].join("\n---\n\n");
+export const llmsFullTxt = () => [homeMarkdown(), ...caseStudies.map((c) => caseStudyMarkdown(c, { related: false })), resumeMarkdown()].join("\n---\n\n");
